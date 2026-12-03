@@ -1,27 +1,25 @@
-"""make.fun entry: The Most Honest Warning Label for Humans.
+#!/usr/bin/env python3
+"""Entry for make.fun: The Most Honest Warning Label for Humans.
 
-Writes a single line of text (at most 180 characters) to
-/output/entry.txt. Deterministic, standard library only, no network access.
+Writes our one-line warning label for the box of a human being to
+/output/entry.txt. Standard library only, fully deterministic: the same
+single line is produced on every run, with no randomness or I/O beyond
+the output file itself.
 """
 
 import os
-from pathlib import Path
 
-ENTRY = "WARNING: Human. Contains unsolicited opinions, runs on caffeine and spite, and will ask 'are we there yet?' for your entire life. No refunds."
-
-MAX_CHARS = 180
+ENTRY = (
+    "WARNING: Human. Contains unsolicited opinions, runs on caffeine "
+    "and spite, and will ask 'are we there yet?' for your entire life. "
+    "No refunds."
+)
 
 
 def main() -> None:
-    line = ENTRY
-    assert line and line.strip(), "entry must not be empty"
-    assert "\n" not in line, "entry must be a single line"
-    assert len(line) <= MAX_CHARS, (
-        f"entry is {len(line)} chars, over the {MAX_CHARS} limit"
-    )
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(line, encoding="utf-8")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY)
 
 
 if __name__ == "__main__":
